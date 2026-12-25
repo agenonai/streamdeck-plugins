@@ -4,6 +4,8 @@
     { "path": "packages/kubeconfig" },
     { "path": "packages/kubeconfig/tsconfig.test.json" },
     { "path": "plugins/k3s-context" },
-    { "path": "plugins/k3s-context/tsconfig.test.json" }
+    { "path": "plugins/k3s-context/tsconfig.test.json" },
+    { "path": "plugins/audio-output" },
+    { "path": "plugins/audio-output/tsconfig.test.json" }
   ]
 }
