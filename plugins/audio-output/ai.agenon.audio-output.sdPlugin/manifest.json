@@ -1,0 +1,62 @@
+{
+  "Name": "Audio Output",
+  "Version": "0.1.0.0",
+  "Author": "Agenon",
+  "Description": "Show and switch the active macOS audio output device, and mute every microphone.",
+  "Category": "Audio",
+  "CategoryIcon": "imgs/plugin/category-icon",
+  "Icon": "imgs/plugin/marketplace",
+  "URL": "https://agenon.ai",
+  "UUID": "ai.agenon.audio-output",
+  "CodePath": "bin/plugin.js",
+  "SDKVersion": 3,
+  "Nodejs": { "Version": "20" },
+  "Software": { "MinimumVersion": "6.9" },
+  "OS": [
+    { "Platform": "mac", "MinimumVersion": "12" }
+  ],
+  "Actions": [
+    {
+      "Name": "Cycle Output",
+      "UUID": "ai.agenon.audio-output.cycle",
+      "Icon": "imgs/actions/cycle/icon",
+      "Tooltip": "Show the active audio output and cycle through a chosen list.",
+      "PropertyInspectorPath": "ui/cycle-output.html",
+      "Controllers": ["Keypad", "Encoder"],
+      "Encoder": {
+        "layout": "layouts/output-dial.json",
+        "TriggerDescription": {
+          "Rotate": "Switch output",
+          "Push": "Next output",
+          "Touch": "Next output"
+        }
+      },
+      "States": [{ "Image": "imgs/actions/cycle/key", "TitleAlignment": "bottom", "FontSize": 10 }]
+    },
+    {
+      "Name": "Pin Output",
+      "UUID": "ai.agenon.audio-output.pin",
+      "Icon": "imgs/actions/pin/icon",
+      "Tooltip": "Switch to one specific audio output device.",
+      "PropertyInspectorPath": "ui/pin-output.html",
+      "Controllers": ["Keypad"],
+      "DisableAutomaticStates": true,
+      "States": [
+        { "Image": "imgs/actions/pin/key-inactive", "TitleAlignment": "bottom", "FontSize": 10 },
+        { "Image": "imgs/actions/pin/key-active", "TitleAlignment": "bottom", "FontSize": 10 }
+      ]
+    },
+    {
+      "Name": "Toggle Mic",
+      "UUID": "ai.agenon.audio-output.mic",
+      "Icon": "imgs/actions/mic/icon",
+      "Tooltip": "Mute or unmute every microphone and show the current state.",
+      "Controllers": ["Keypad"],
+      "DisableAutomaticStates": true,
+      "States": [
+        { "Image": "imgs/actions/mic/key-live", "ShowTitle": true, "TitleAlignment": "bottom", "FontSize": 10 },
+        { "Image": "imgs/actions/mic/key-muted", "ShowTitle": true, "TitleAlignment": "bottom", "FontSize": 10 }
+      ]
+    }
+  ]
+}

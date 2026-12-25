@@ -37,6 +37,31 @@ importers:
         specifier: 2.4.1
         version: 2.4.1
 
+  plugins/audio-output:
+    dependencies:
+      '@elgato/streamdeck':
+        specifier: ^2.1.2
+        version: 2.1.2
+    devDependencies:
+      '@rollup/plugin-commonjs':
+        specifier: ^28.0.0
+        version: 28.0.9(rollup@4.63.1)
+      '@rollup/plugin-node-resolve':
+        specifier: ^15.3.0
+        version: 15.3.1(rollup@4.63.1)
+      '@rollup/plugin-terser':
+        specifier: ^0.4.4
+        version: 0.4.4(rollup@4.63.1)
+      '@rollup/plugin-typescript':
+        specifier: ^12.1.0
+        version: 12.3.0(rollup@4.63.1)(tslib@2.8.1)(typescript@5.9.3)
+      rollup:
+        specifier: ^4.28.0
+        version: 4.63.1
+      tslib:
+        specifier: ^2.8.1
+        version: 2.8.1
+
   plugins/k3s-context:
     dependencies:
       '@agenon/kubeconfig':
