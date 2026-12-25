@@ -24,6 +24,7 @@
       "PropertyInspectorPath": "ui/cycle-output.html",
       "Controllers": ["Keypad", "Encoder"],
       "Encoder": {
+        "Icon": "imgs/actions/cycle/dial",
         "layout": "layouts/output-dial.json",
         "TriggerDescription": {
           "Rotate": "Switch output",
@@ -32,19 +33,6 @@
         }
       },
       "States": [{ "Image": "imgs/actions/cycle/key", "TitleAlignment": "bottom", "FontSize": 10 }]
-    },
-    {
-      "Name": "Pin Output",
-      "UUID": "ai.agenon.audio-output.pin",
-      "Icon": "imgs/actions/pin/icon",
-      "Tooltip": "Switch to one specific audio output device.",
-      "PropertyInspectorPath": "ui/pin-output.html",
-      "Controllers": ["Keypad"],
-      "DisableAutomaticStates": true,
-      "States": [
-        { "Image": "imgs/actions/pin/key-inactive", "TitleAlignment": "bottom", "FontSize": 10 },
-        { "Image": "imgs/actions/pin/key-active", "TitleAlignment": "bottom", "FontSize": 10 }
-      ]
     },
     {
       "Name": "Toggle Mic",

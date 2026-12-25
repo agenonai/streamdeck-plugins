@@ -3,6 +3,7 @@ import { dirname, join } from "node:path";
 import sharp from "sharp";
 
 const root = "plugins/audio-output/ai.agenon.audio-output.sdPlugin/imgs";
+const cycleArt = "plugins/audio-output/art/output-cycle.webp";
 
 /**
  * Speaker with sound waves inside a 24x24 viewBox, rendered in white.
@@ -43,21 +44,6 @@ function marketplaceTile(size, background) {
 </svg>`;
 }
 
-/** Key tile with a compact speaker icon in the top third so bottom titles stay readable. */
-function keyTile(size, background, opacity = 1, cycle = false) {
-	const radius = Math.round(size * 0.18);
-	const iconBox = size * 0.28;
-	const offsetX = (size - iconBox) / 2;
-	const offsetY = size * 0.1;
-	const scale = iconBox / 24;
-	return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}">
-  <rect width="${size}" height="${size}" rx="${radius}" fill="${background}"/>
-  <g transform="translate(${offsetX}, ${offsetY}) scale(${scale})">
-    ${cycle ? cycleSpeakerSvgPaths() : speakerSvgPaths(opacity)}
-  </g>
-</svg>`;
-}
-
 /** Transparent monochrome glyph for category and action list icons. */
 function listIcon(size, cycle = false) {
 	const iconBox = size * 0.85;
@@ -74,10 +60,6 @@ const targets = [
 	["plugin/marketplace", 288, (s) => marketplaceTile(s, "#0d9488")],
 	["plugin/category-icon", 28, (s) => listIcon(s, false)],
 	["actions/cycle/icon", 20, (s) => listIcon(s, true)],
-	["actions/cycle/key", 72, (s) => keyTile(s, "#0f766e", 1, true)],
-	["actions/pin/icon", 20, (s) => listIcon(s, false)],
-	["actions/pin/key-inactive", 72, (s) => keyTile(s, "#3b4351", 0.65, false)],
-	["actions/pin/key-active", 72, (s) => keyTile(s, "#0d9488", 1, false)],
 ];
 
 for (const [name, size, render] of targets) {
@@ -89,4 +71,38 @@ for (const [name, size, render] of targets) {
 		await writeFile(`${out}${suffix}.png`, png);
 		console.log(`wrote ${out}${suffix}.png (${px}x${px})`);
 	}
+}
+
+// The Cycle key uses 3D artwork; its lower third is empty so the device name stays readable.
+for (const [suffix, px] of [["", 72], ["@2x", 144]]) {
+	const out = join(root, `actions/cycle/key${suffix}.png`);
+	await sharp(cycleArt)
+		.resize(px, px, { kernel: "lanczos3" })
+		.sharpen({ sigma: 0.6 })
+		.png({ compressionLevel: 9 })
+		.toFile(out);
+	console.log(`wrote ${out} (${px}x${px})`);
+}
+
+/** Crops the speaker and its arrows out of the artwork, without the empty title area. */
+const cropCycleArt = (half) =>
+	sharp(cycleArt).extract({ left: 512 - half, top: 348 - half, width: half * 2, height: half * 2 });
+
+// Dial canvas in the Stream Deck app, which masks the image to a circle.
+for (const [suffix, px] of [["", 72], ["@2x", 144]]) {
+	const out = join(root, `actions/cycle/dial${suffix}.png`);
+	await cropCycleArt(345).resize(px, px, { kernel: "lanczos3" }).png().toFile(out);
+	console.log(`wrote ${out} (${px}x${px})`);
+}
+
+// Touchscreen icon: the navy background fades out so the art sits on the black LCD.
+for (const [suffix, px] of [["", 48], ["@2x", 96]]) {
+	const out = join(root, `actions/cycle/lcd${suffix}.png`);
+	const fade = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}">
+  <radialGradient id="g"><stop offset="0.93" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <circle cx="50%" cy="50%" r="50%" fill="url(#g)"/>
+</svg>`);
+	const art = await cropCycleArt(300).resize(px, px, { kernel: "lanczos3" }).sharpen({ sigma: 0.6 }).png().toBuffer();
+	await sharp(art).ensureAlpha().composite([{ input: fade, blend: "dest-in" }]).png().toFile(out);
+	console.log(`wrote ${out} (${px}x${px})`);
 }
