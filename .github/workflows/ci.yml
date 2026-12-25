@@ -31,7 +31,8 @@ jobs:
   release:
     needs: build
     if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
+    # macOS, because audio-output bundles a Swift helper that only builds there.
+    runs-on: macos-latest
     permissions:
       contents: write
     steps:
@@ -44,6 +45,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: npm install -g @elgato/cli
+      - name: Check the microphone helper was built
+        run: test -x plugins/audio-output/ai.agenon.audio-output.sdPlugin/bin/mic-mute
       # streamdeck pack rewrites manifest.json in place (reformats indentation,
       # drops the trailing newline) before packing, so the packed artifact's
       # manifest formatting will differ from the tracked source in git.
