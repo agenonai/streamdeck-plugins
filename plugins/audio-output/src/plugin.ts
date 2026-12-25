@@ -2,7 +2,6 @@ import streamDeck from "@elgato/streamdeck";
 import { createSwitchAudioBackend } from "./audio-backend.js";
 import { createAudioOutputService } from "./audio-service.js";
 import { CycleOutputAction } from "./actions/cycle-output.js";
-import { PinOutputAction } from "./actions/pin-output.js";
 import { ToggleMicAction } from "./actions/toggle-mic.js";
 import { buildDataSourceReply } from "./data-source.js";
 import { createMicBackend } from "./mic-backend.js";
@@ -17,14 +16,11 @@ const service = createAudioOutputService(backend, {
 });
 
 const cycle = new CycleOutputAction(service);
-const pin = new PinOutputAction(service);
 
 streamDeck.actions.registerAction(cycle);
-streamDeck.actions.registerAction(pin);
 
 service.onChange(() => {
 	void cycle.render();
-	void pin.render();
 });
 
 const micService = createMicService(createMicBackend(), {

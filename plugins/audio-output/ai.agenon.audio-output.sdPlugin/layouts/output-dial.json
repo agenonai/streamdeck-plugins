@@ -2,15 +2,15 @@
   "id": "ai.agenon.audio-output.dial",
   "items": [
     {
-      "key": "icon",
+      "key": "artwork",
       "type": "pixmap",
-      "rect": [14, 12, 24, 24],
-      "value": "imgs/plugin/category-icon"
+      "rect": [8, 4, 48, 48],
+      "value": "imgs/actions/cycle/lcd.png"
     },
     {
       "key": "title",
       "type": "text",
-      "rect": [44, 12, 144, 24],
+      "rect": [64, 16, 128, 24],
       "font": { "size": 13, "weight": 600 },
       "alignment": "left",
       "color": "#5eead4",
@@ -19,7 +19,7 @@
     {
       "key": "value",
       "type": "text",
-      "rect": [12, 42, 176, 46],
+      "rect": [8, 54, 184, 40],
       "font": { "size": 16, "weight": 700 },
       "alignment": "center",
       "color": "#ffffff",
